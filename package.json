@@ -1,0 +1,28 @@
+{
+  "name": "tor-resume-downloader",
+  "version": "0.1.0",
+  "description": "Local Tor Browser UI for resumable downloads routed through Tor SOCKS.",
+  "main": "src/server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node bin/tor-downloader.js",
+    "dev": "NODE_ENV=development node bin/tor-downloader.js",
+    "server": "node src/server.js"
+  },
+  "keywords": [
+    "tor",
+    "download",
+    "resume",
+    "socks"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "socks-proxy-agent": "^8.0.5"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "bin": {
+    "tor-downloader": "bin/tor-downloader.js"
+  }
+}

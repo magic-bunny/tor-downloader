@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Application">
+  <path d="M14 6h25l11 11v41H14z" fill="#f4f1ff" stroke="#7b61d1" stroke-width="2"/>
+  <path d="M39 6v12h11" fill="#c8bdf1"/>
+  <rect x="21" y="28" width="9" height="9" rx="2" fill="#7b61d1"/>
+  <rect x="36" y="28" width="9" height="9" rx="2" fill="#7b61d1"/>
+  <rect x="21" y="43" width="9" height="9" rx="2" fill="#7b61d1"/>
+  <rect x="36" y="43" width="9" height="9" rx="2" fill="#7b61d1"/>
+</svg>

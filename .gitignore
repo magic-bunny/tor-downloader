@@ -1,0 +1,17 @@
+# Dependencies
+node_modules/
+
+# Local downloads and resume data
+downloads/
+*.part
+*.torresume.json
+.tor-download-history.json
+
+# Local env / logs / OS files
+.env
+.env.*
+*.log
+.DS_Store
+
+# Local scratch files
+test.txt

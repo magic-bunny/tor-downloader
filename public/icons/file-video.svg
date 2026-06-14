@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Video">
+  <path d="M14 6h25l11 11v41H14z" fill="#e8f6ff" stroke="#3995cf" stroke-width="2"/>
+  <path d="M39 6v12h11" fill="#9ed9fb"/>
+  <rect x="20" y="27" width="28" height="20" rx="4" fill="#1f92d0"/>
+  <path d="M31 32v10l10-5z" fill="#fff"/>
+</svg>

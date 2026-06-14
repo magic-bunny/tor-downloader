@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tor Download Manager</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="app-window">
+    <header class="titlebar">
+      <div class="brand">
+        <img class="brand-icon" src="/tor-logo.svg" alt="" aria-hidden="true">
+        <span>Tor Download Manager</span>
+      </div>
+    </header>
+
+    <section class="topbar">
+      <form class="search-panel" id="searchForm" autocomplete="off" hidden>
+        <input id="searchInput" name="search" type="search" placeholder="Search URL or filename, press Enter">
+      </form>
+      <div class="topbar-actions">
+        <button class="topbar-icon search-top-btn" id="searchBtn" type="button" title="Search by URL or filename">⌕</button>
+        <button class="topbar-icon menu-top-btn" id="menuBtn" type="button" title="Startup settings">☰</button>
+      </div>
+    </section>
+
+    <nav class="tabs" aria-label="Task categories">
+      <button class="tab active" data-filter="all" type="button">All <span id="allCount">0</span></button>
+      <button class="tab" data-filter="active" type="button">Active <span id="activeCount">0</span></button>
+      <button class="tab" data-filter="completed" type="button">Completed <span id="completedCount">0</span></button>
+      <button class="tab" data-filter="video" type="button">Video <span id="videoCount"></span></button>
+      <button class="tab" data-filter="music" type="button">Music <span id="musicCount"></span></button>
+      <div class="tabs-actions">
+        <button class="tab-icon add-tab-btn" id="addLinksBtn" type="button" title="Add downloads">+</button>
+      </div>
+    </nav>
+
+    <section id="message" class="message" hidden>
+      <span id="messageText"></span>
+      <button id="messageClose" type="button" aria-label="Close message">×</button>
+    </section>
+
+    <section class="download-table" aria-live="polite">
+      <div class="table-head">
+        <div class="head-spacer" aria-hidden="true"></div>
+        <div class="head-spacer" aria-hidden="true"></div>
+        <div>Name</div>
+        <div>Size</div>
+        <div class="head-spacer" aria-hidden="true"></div>
+      </div>
+      <div id="tasks" class="tasks"></div>
+    </section>
+
+    <footer class="statusbar">
+      <button class="snail" id="snailBtn" type="button" title="Slow mode indicator"><img src="/snail.svg" alt="" aria-hidden="true"></button>
+      <div class="speed down">
+        <svg class="speed-chart" id="downChart" viewBox="0 0 100 36" preserveAspectRatio="none" aria-hidden="true">
+          <path></path>
+        </svg>
+        <span class="speed-label">↓ <span id="downSpeed">0 B/s</span></span>
+      </div>
+      <div class="speed up">
+        <svg class="speed-chart" id="upChart" viewBox="0 0 100 36" preserveAspectRatio="none" aria-hidden="true">
+          <path></path>
+        </svg>
+        <span class="speed-label">↑ <span id="upSpeed">0 B/s</span></span>
+      </div>
+    </footer>
+  </main>
+
+  <div class="modal-backdrop" id="addModal" hidden>
+    <form class="download-modal" id="addLinksForm" autocomplete="off" role="dialog" aria-modal="true" aria-labelledby="addModalTitle">
+      <div class="modal-head">
+        <div>
+          <h2 id="addModalTitle">Add download links</h2>
+          <p>One link per line. When opened, the clipboard is checked for HTTP/HTTPS links and filled automatically.</p>
+        </div>
+        <button class="modal-close" id="closeAddModal" type="button" aria-label="Close">×</button>
+      </div>
+      <textarea id="linksInput" name="links" spellcheck="false" placeholder="https://example.com/file.zip&#10;http://exampleonionaddress.onion/file.7z"></textarea>
+      <details class="auth-details">
+        <summary>Fill Cookie / Referer when login is required</summary>
+        <textarea id="cookieInput" name="cookie" spellcheck="false" placeholder="Cookie, for example: mybbuser=...; sid=..."></textarea>
+        <input id="refererInput" name="referer" type="url" placeholder="Referer (optional, usually the download page URL)">
+      </details>
+      <div class="modal-message" id="modalMessage" hidden></div>
+      <div class="modal-actions">
+        <button class="modal-cancel" id="cancelAddModal" type="button">Cancel</button>
+        <button class="modal-download" id="downloadLinksBtn" type="submit">Download</button>
+      </div>
+    </form>
+  </div>
+
+
+
+  <div class="modal-backdrop" id="settingsModal" hidden>
+    <section class="download-modal settings-modal" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
+      <div class="modal-head">
+        <div>
+          <h2 id="settingsModalTitle">Startup settings</h2>
+          <p>These values are read-only in the current design. Restart with different CLI options to change them.</p>
+        </div>
+        <button class="modal-close" id="closeSettingsModal" type="button" aria-label="Close">×</button>
+      </div>
+      <div class="settings-grid" id="settingsGrid"></div>
+      <div class="modal-actions">
+        <button class="modal-download" id="closeSettingsDone" type="button">Done</button>
+      </div>
+    </section>
+  </div>
+
+  <div class="context-menu" id="taskContextMenu" hidden>
+    <button type="button" data-action="copy-link">Copy link</button>
+    <button type="button" data-action="open-page">Open download page</button>
+    <button type="button" data-action="reveal">Show in Finder</button>
+  </div>
+
+  <template id="taskTemplate">
+    <article class="task">
+      <div class="task-main">
+        <div class="task-controls">
+          <button class="pause control" type="button" title="Pause">Ⅱ</button>
+          <button class="start control" type="button" title="Resume">▶</button>
+        </div>
+        <img class="file-icon" src="/icons/file-generic.svg" alt="" aria-hidden="true">
+        <div class="name-wrap">
+          <h3></h3>
+          <p class="url"></p>
+          <p class="path"></p>
+          <p class="error" hidden></p>
+        </div>
+      </div>
+      <div class="task-size">
+        <div class="stats"></div>
+        <div class="meter"><span></span></div>
+      </div>
+      <button class="delete row-delete" type="button" title="Delete">×</button>
+    </article>
+  </template>
+
+  <script src="/app.js"></script>
+</body>
+</html>
